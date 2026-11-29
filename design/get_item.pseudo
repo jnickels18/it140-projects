@@ -9,22 +9,30 @@
 
 START get_item
 
-    # TODO 1: Identify the information the get-item process needs.
-    # Consider the current room, item in that room, and player's inventory.
+    SET current_room = player's current location
+    SET room_item = item available in current_room
+    SET inventory = player's current inventory
 
-    # TODO 2: Prompt for and receive the player's get-item command.
+    OUTPUT "Which item would you like to collect?"
+    INPUT requested_item
 
-    # TODO 3: Validate whether the requested item is available in the current
-    # room. Show the decision clearly.
+    IF requested_item = room_item AND room_item is not empty
+        SET valid_item = TRUE
+    ELSE
+        SET valid_item = FALSE
 
-    # TODO 4: Describe what happens when the item request is valid.
-    # Include the inventory update and player output.
+    IF valid_item = TRUE
+        ADD requested_item TO inventory
+        REMOVE requested_item FROM current_room
+        OUTPUT "You collected the", requested_item
+        OUTPUT "Your inventory contains:", inventory
 
-    # TODO 5: Describe what happens when the item request is invalid.
-    # Include the output the player should receive.
+    IF valid_item = FALSE
+        OUTPUT "That item is not available in this room."
+        OUTPUT "Please try again."
 
-    # TODO 6: Show how the process returns to or continues the larger gameplay
-    # loop after the command is handled.
+    OUTPUT "Returning to the main game."
+    RETURN inventory
 
 END get_item
 
