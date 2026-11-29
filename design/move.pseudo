@@ -16,15 +16,26 @@ WHILE game_over = FALSE
     SET valid_directions = available exits from current_room
 
     OUTPUT "You are currently in the", current_room
-    OUTPUT "Which direction would you like to move? (north, south, east, west)"
-    INPUT direction
+    OUTPUT "Would you like to move or collect an item?"
+    INPUT action
 
-    IF direction is in valid_directions
-        SET current_room = room connected to current_room in chosen direction
-        OUTPUT "You have entered the", current_room
+    IF action = "collect"
+        CALL get_item
+        UPDATE inventory with collected items
+
+    ELSE IF action = "move"
+        OUTPUT "Which direction would you like to move? (north, south, east, west)"
+        INPUT direction
+
+        IF direction is in valid_directions
+            SET current_room = room connected to current_room in chosen direction
+            OUTPUT "You have entered the", current_room
+        ELSE
+            OUTPUT "You cannot move in that direction. Try again."
+            OUTPUT "You are still in the", current_room
+
     ELSE
-        OUTPUT "You cannot move in that direction. Try again."
-        OUTPUT "You are still in the", current_room
+        OUTPUT "Invalid command. Please enter move or collect."
 
     IF current_room = "Warden's Lair"
         IF inventory contains all six relics
