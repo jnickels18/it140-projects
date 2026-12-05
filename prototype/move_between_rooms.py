@@ -9,14 +9,26 @@ rooms = {
 }
 
 
-# TODO: Set the player's starting room for the simplified prototype.
+current_room = "Great Hall"
 
-# TODO: Create the gameplay loop required by the milestone.
-# Within the loop, complete the required behavior in small steps:
-#   1. Display the current room.
-#   2. Prompt for a movement command or "exit".
-#   3. Branch for a valid move, exit, or invalid input.
-#   4. Update the room only after a valid movement command.
-#   5. Continue until the required exit condition is reached.
+print("Welcome to the Dragon Text Adventure Game!")
+print("Enter 'go' followed by a direction (north, south, east, west), or 'exit' to quit.")
 
-# TODO: Run and debug all milestone cases in prototype/README.md.
+while current_room != "exit":
+    print("You are in the", current_room)
+    command = input("Enter your move: ").strip()
+
+    if command.lower() == "exit":
+        current_room = "exit"
+
+    elif len(command.split()) == 2 and command.lower().split()[0] == "go":
+        direction = command.lower().split()[1]
+
+        if direction in rooms[current_room]:
+            current_room = rooms[current_room][direction]
+            print("You moved to the", current_room)
+        else:
+            print("You cannot go that way!")
+
+    else:
+        print("Invalid command. Please enter 'go' followed by a direction, or 'exit'.")
