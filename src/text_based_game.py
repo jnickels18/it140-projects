@@ -84,8 +84,7 @@ def main():
             else:
                 print("You cannot go that way!")
         elif command.lower().startswith("get "):
-            item_name = command[4:].strip()
-                
+            item_name = command[4:].strip()  
             if (
                 "item" in rooms[current_room]
                 and item_name.lower() == rooms[current_room]["item"].lower()
@@ -107,7 +106,8 @@ def main():
             else:
                 print("The Dungeon Warden has defeated you!")
                 print("Game over! You needed all six relics.")
-            break    
+            break
+
 
 if __name__ == "__main__":
     main()
