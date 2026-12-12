@@ -1,13 +1,14 @@
-"""Project Two starter for the student's text-based adventure game."""
+"""The Forgotten Dungeon: A text-based adventure to collect six relics."""
 # Jeff Nichols
 
 
 def show_instructions():
     """Display the game objective and available commands."""
-    print("The Forgotton Dungeon: Trial of the Six Relics")
+    print("The Forgotten Dungeon: Trial of the Six Relics")
     print("Collect all six relics before entering the Warden's Lair.")
     print("Move commands: go north, go south, go east, go west")
     print("Collect items: get item name")
+
 
 def show_status(current_room, inventory, rooms):
     """Display the player's current game status."""
@@ -65,7 +66,6 @@ def main():
         }
     }
 
-
     current_room = "Entrance Hall"
     inventory = []
 
@@ -74,26 +74,32 @@ def main():
     while True:
         show_status(current_room, inventory, rooms)
         command = input("Enter your move: ").strip()
-        if len(command.split()) == 2 and command.lower().split()[0] == "go":
-            direction = command.lower().split()[1]
+        command_parts = command.lower().split()
+
+        if len(command_parts) == 2 and command_parts[0] == "go":
+            direction = command_parts[1]
             if direction in rooms[current_room]:
                 current_room = rooms[current_room][direction]
                 print("You move to the", current_room)
             else:
                 print("You cannot go that way!")
         elif command.lower().startswith("get "):
-                item_name = command[4:].strip()
+            item_name = command[4:].strip()
                 
-                if "item" in rooms[current_room] and item_name.lower() == rooms[current_room]["item"].lower():
-                    inventory.append(rooms[current_room]["item"])
-                    print("You collected the", rooms[current_room]["item"])
-                    del rooms[current_room]["item"]
-                else:
-                    print("That item is not available in this room.")
+            if (
+                "item" in rooms[current_room]
+                and item_name.lower() == rooms[current_room]["item"].lower()
+            ):
+                inventory.append(rooms[current_room]["item"])
+                print("You collected the", rooms[current_room]["item"])
+                del rooms[current_room]["item"]
+            else:
+                print("That item is not available in this room.")
 
         else:
             print("Invalid command. Use 'go direction' or 'get item name'.")
-    
+
+        # Entering the Warden's Lair ends the game with a win or a loss.
         if current_room == "Warden's Lair":
             if len(inventory) == 6:
                 print("Congratulations! You defeated the Dungeon Warden!")
@@ -102,7 +108,6 @@ def main():
                 print("The Dungeon Warden has defeated you!")
                 print("Game over! You needed all six relics.")
             break    
-
 
 if __name__ == "__main__":
     main()
