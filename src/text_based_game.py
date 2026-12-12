@@ -7,7 +7,7 @@ def show_instructions():
     print("The Forgotton Dungeon: Trial of the Six Relics")
     print("Collect all six relics before entering the Warden's Lair.")
     print("Move commands: go north, go south, go east, go west")
-    print("Collect items: get 'item name'")
+    print("Collect items: get item name")
 
 def show_status(current_room, inventory, rooms):
     """Display the player's current game status."""
