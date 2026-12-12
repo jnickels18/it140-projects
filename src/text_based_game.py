@@ -84,7 +84,7 @@ def main():
             else:
                 print("You cannot go that way!")
         elif command.lower().startswith("get "):
-            item_name = command[4:].strip()  
+            item_name = command[4:].strip()
             if (
                 "item" in rooms[current_room]
                 and item_name.lower() == rooms[current_room]["item"].lower()
